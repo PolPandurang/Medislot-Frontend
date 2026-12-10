@@ -37,8 +37,8 @@ const Appointment = () => {
     // If user visits /appointment/doc1, fetch doctor ID 3 as requested
     const targetId = docId === 'doc1' || docId === '3' ? '3' : docId.replace(/^doc/, '');
 
-    // Fetch directly from API endpoint http://localhost:2003/api/doctors/{targetId}
-    fetch(`http://localhost:2003/api/doctors/${targetId}`)
+    // Fetch directly from API endpoint https://medislot-backend-mtn7.onrender.com/api/doctors/{targetId}
+    fetch(`https://medislot-backend-mtn7.onrender.com/api/doctors/${targetId}`)
       .then((res) => {
         if (!res.ok) {
           throw new Error(`Server returned status ${res.status}`);
@@ -159,7 +159,7 @@ const Appointment = () => {
     );
   }, [doctors, docInfo]);
 
-  // Handle Booking Appointment via POST http://localhost:2003/api/appointments/book
+  // Handle Booking Appointment via POST https://medislot-backend-mtn7.onrender.com/api/appointments/book
   const handleBooking = async () => {
     // Check if patient has a valid auth token
     const storedPatientToken = localStorage.getItem('patientToken');

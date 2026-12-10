@@ -1,9 +1,9 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import axios from 'axios';
 
-const BASE_URL = 'http://localhost:2003/api/doctors';
-const REGISTER_URL = 'http://localhost:2003/api/doctors/register';
-const DOCTOR_APPOINTMENTS_URL = 'http://localhost:2003/api/doctors/appointments';
+const BASE_URL = 'https://medislot-backend-mtn7.onrender.com/api/doctors';
+const REGISTER_URL = 'https://medislot-backend-mtn7.onrender.com/api/doctors/register';
+const DOCTOR_APPOINTMENTS_URL = 'https://medislot-backend-mtn7.onrender.com/api/doctors/appointments';
 const DEFAULT_DOCTOR_TOKEN =
   'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJyYW0xMjMiLCJpYXQiOjE3OTU1NTAwODAsImV4cCI6MTc5NTU1MzY4MH0.qVvEF-uyvKg-ZNhtPeLtW40w0vfw-Fz_BFcT6zww_zA';
 

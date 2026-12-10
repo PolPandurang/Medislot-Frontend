@@ -46,18 +46,7 @@ const AdminDashboard = () => {
     navigate('/portal');
   };
 
-  // Local fallback doctors state
-  const [allDoctors, setAllDoctors] = useState(() => {
-    const savedCustom = localStorage.getItem('custom_admin_doctors');
-    const customList = savedCustom ? JSON.parse(savedCustom) : [];
-    const baseList = contextDoctors.map((doc) => ({
-      ...doc,
-      available: doc.available !== undefined ? doc.available : true,
-    }));
-    return [...customList, ...baseList];
-  });
-
-  // Normalized displayed doctors (combining API list or fallback)
+  // Normalized displayed doctors (exclusively from live API doctorsList)
   const displayedDoctors = useMemo(() => {
     if (doctorsList && doctorsList.length > 0) {
       return doctorsList.map((doc) => ({
@@ -78,17 +67,12 @@ const AdminDashboard = () => {
         user: doc.user || null,
       }));
     }
-    return allDoctors;
-  }, [doctorsList, allDoctors]);
+    return [];
+  }, [doctorsList]);
 
   // Toggle Doctor Availability
   const toggleDoctorAvailability = (docId) => {
     dispatch(toggleAvailability(docId));
-    setAllDoctors((prev) =>
-      prev.map((doc) =>
-        doc._id === docId || doc.id === docId ? { ...doc, available: !doc.available } : doc
-      )
-    );
   };
 
   // Local status overrides for quick UI actions
@@ -184,32 +168,7 @@ const AdminDashboard = () => {
       const resultAction = await dispatch(registerDoctor(formData));
 
       if (registerDoctor.fulfilled.match(resultAction)) {
-        const registeredData = resultAction.payload;
-
-        const newDoc = {
-          _id: registeredData?._id || registeredData?.id || 'doc_custom_' + Date.now(),
-          name: registeredData?.name || (name.startsWith('Dr.') ? name : `Dr. ${name}`),
-          username: registeredData?.username || username,
-          email: registeredData?.email || email,
-          speciality: registeredData?.speciality || speciality,
-          degree: registeredData?.degree || degree,
-          experience: registeredData?.experience ? `${registeredData.experience} Years` : experience,
-          about: registeredData?.about || about,
-          fees: Number(registeredData?.fees || fees) || 500,
-          image: registeredData?.image || registeredData?.imageUrl || docImgPreview || assets.doctor_icon,
-          address: {
-            line1: address1,
-            line2: address2,
-          },
-          available: true,
-        };
-
-        const savedCustom = localStorage.getItem('custom_admin_doctors');
-        const customList = savedCustom ? JSON.parse(savedCustom) : [];
-        const updatedCustom = [newDoc, ...customList];
-        localStorage.setItem('custom_admin_doctors', JSON.stringify(updatedCustom));
-
-        setAllDoctors((prev) => [newDoc, ...prev]);
+        dispatch(fetchDoctors());
 
         setDocImg(null);
         setDocImgPreview(null);
@@ -976,6 +935,13 @@ const AdminDashboard = () => {
                   >
                     Retry
                   </button>
+                </div>
+              )}
+
+              {/* Empty State when backend returns no doctors */}
+              {!doctorsLoading && !doctorsError && displayedDoctors.length === 0 && (
+                <div className="p-12 text-center bg-slate-900/60 border border-blue-800/80 rounded-2xl">
+                  <p className="text-gray-300 text-sm font-medium">No doctors found in the database.</p>
                 </div>
               )}
 

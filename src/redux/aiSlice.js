@@ -1,7 +1,7 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import axios from 'axios';
 
-const SYMPTOM_CHECK_URL = 'http://localhost:2003/api/ai/symptom-check';
+const SYMPTOM_CHECK_URL = 'https://medislot-backend-mtn7.onrender.com/api/ai/symptom-check';
 
 export const checkSymptoms = createAsyncThunk(
   'ai/checkSymptoms',

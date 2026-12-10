@@ -1,9 +1,9 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import axios from 'axios';
 
-const BOOK_URL = 'http://localhost:2003/api/appointments/book';
-const MY_APPOINTMENTS_URL = 'http://localhost:2003/api/appointments/my';
-const ADMIN_APPOINTMENTS_URL = 'http://localhost:2003/api/admin/appointments';
+const BOOK_URL = 'https://medislot-backend-mtn7.onrender.com/api/appointments/book';
+const MY_APPOINTMENTS_URL = 'https://medislot-backend-mtn7.onrender.com/api/appointments/my';
+const ADMIN_APPOINTMENTS_URL = 'https://medislot-backend-mtn7.onrender.com/api/admin/appointments';
 const DEFAULT_BEARER_TOKEN =
   'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJzYXRpc2giLCJpYXQiOjE3OTU1NDYwMDcsImV4cCI6MTc5NTU0OTYwN30.Wie9Y-KilVH40OIo3GKFNYDhUiEsiNYYiZmlRjMBZew';
 const DEFAULT_ADMIN_TOKEN =
@@ -115,7 +115,7 @@ export const cancelAppointment = createAsyncThunk(
       const authToken = getAuthToken(token);
 
       const response = await axios.put(
-        `http://localhost:2003/api/appointments/${id}/cancel`,
+        `https://medislot-backend-mtn7.onrender.com/api/appointments/${id}/cancel`,
         {},
         {
           headers: {

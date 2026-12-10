@@ -1,9 +1,9 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import axios from 'axios';
 
-const LOGIN_URL = 'http://localhost:2003/api/auth/login';
-const REGISTER_URL = 'http://localhost:2003/api/auth/register';
-const PATIENT_PROFILE_URL = 'http://localhost:2003/api/patient/profile';
+const LOGIN_URL = 'https://medislot-backend-mtn7.onrender.com/api/auth/login';
+const REGISTER_URL = 'https://medislot-backend-mtn7.onrender.com/api/auth/register';
+const PATIENT_PROFILE_URL = 'https://medislot-backend-mtn7.onrender.com/api/patient/profile';
 const DEFAULT_PATIENT_TOKEN =
   'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJzYXRpc2giLCJpYXQiOjE3OTU1NDU4NTQsImV4cCI6MTc5NTU0OTQ1NH0.2uxv-yL_AJzGcd1QpPJXZDHzKW-S8krbXFedLhVe28o';
 
